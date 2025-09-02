@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奶爸帮手 - 简单高效的育儿工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        dark: '#1D2129',
+                        light: '#F2F3F5',
+                        accent: '#FF7D00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .nav-active {
+                @apply text-primary border-b-2 border-primary;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark font-sans">
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 bg-white shadow-sm z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa fa-paw text-primary text-2xl mr-2"></i>
+                    <h1 class="text-xl font-bold text-primary">奶爸帮手</h1>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-bell-o text-gray-600"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-user-o text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-1px_3px_rgba(0,0,0,0.05)] z-10">
+        <div class="container mx-auto">
+            <div class="flex justify-around">
+                <button class="flex flex-col items-center py-2 px-4 nav-active">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs mt-1">首页</span>
+                </button>
+                <button class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-colors">
+                    <i class="fa fa-book text-lg"></i>
+                    <span class="text-xs mt-1">知识库</span>
+                </button>
+                <button class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-colors">
+                    <i class="fa fa-line-chart text-lg"></i>
+                    <span class="text-xs mt-1">成长记录</span>
+                </button>
+                <button class="flex flex-col items-center py-2 px-4 text-gray-500 hover:text-primary transition-colors">
+                    <i class="fa fa-list text-lg"></i>
+                    <span class="text-xs mt-1">任务</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pb-24 pt-4">
+        <!-- 宝宝信息卡片 -->
+        <section class="mb-6">
+            <div class="bg-gradient-to-r from-primary to-secondary rounded-xl p-5 text-white card-shadow">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-xl font-bold">小宝 2岁3个月</h2>
+                        <p class="text-white/80 text-sm mt-1">今天需要接种乙脑疫苗</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1 text-sm">
+                        <i class="fa fa-calendar-o mr-1"></i>下次体检: 15天后
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2">
+                        <p class="text-sm text-white/80">身高</p>
+                        <p class="font-bold">88 cm</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2">
+                        <p class="text-sm text-white/80">体重</p>
+                        <p class="font-bold">12.5 kg</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2">
+                        <p class="text-sm text-white/80">睡眠</p>
+                        <p class="font-bold">11 小时</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快捷工具 -->
+        <section class="mb-6">
+            <h3 class="text-lg font-bold mb-3">快捷工具</h3>
+            <div class="grid grid-cols-4 gap-3">
+                <button class="flex flex-col items-center p-3 bg-white rounded-lg card-shadow hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+                        <i class="fa fa-clock-o"></i>
+                    </div>
+                    <span class="text-xs">喂奶记录</span>
+                </button>
+                <button class="flex flex-col items-center p-3 bg-white rounded-lg card-shadow hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-2">
+                        <i class="fa fa-camera"></i>
+                    </div>
+                    <span class="text-xs">成长相册</span>
+                </button>
+                <button class="flex flex-col items-center p-3 bg-white rounded-lg card-shadow hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-2">
+                        <i class="fa fa-cutlery"></i>
+                    </div>
+                    <span class="text-xs">辅食记录</span>
+                </button>
+                <button class="flex flex-col items-center p-3 bg-white rounded-lg card-shadow hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-500 mb-2">
+                        <i class="fa fa-gamepad"></i>
+                    </div>
+                    <span class="text-xs">亲子游戏</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 爸爸任务清单 -->
+        <section class="mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold">爸爸任务清单</h3>
+                <button class="text-primary text-sm">查看全部</button>
+            </div>
+            <div class="bg-white rounded-xl p-4 card-shadow">
+                <div class="space-y-3">
+                    <div class="flex items-center p-2 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary mr-3">
+                        <div class="flex-1">
+                            <p class="font-medium">晚上给宝宝洗澡</p>
+                            <p class="text-xs text-gray-500">19:30 - 20:00</p>
+                        </div>
+                        <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">今天</span>
+                    </div>
+                    <div class="flex items-center p-2 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary mr-3">
+                        <div class="flex-1">
+                            <p class="font-medium">读睡前故事《小熊拔牙》</p>
+                            <p class="text-xs text-gray-500">21:00 - 21:15</p>
+                        </div>
+                        <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">今天</span>
+                    </div>
+                    <div class="flex items-center p-2 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary mr-3">
+                        <div class="flex-1">
+                            <p class="font-medium line-through text-gray-400">购买婴儿洗衣液</p>
+                            <p class="text-xs text-gray-500">上午</p>
+                        </div>
+                        <span class="bg-green-50 text-green-500 text-xs px-2 py-1 rounded">已完成</span>
+                    </div>
+                </div>
+                <button class="mt-4 w-full py-2 border border-dashed border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50 transition-colors text-sm">
+                    <i class="fa fa-plus mr-1"></i> 添加新任务
+                </button>
+            </div>
+        </section>
+
+        <!-- 奶爸知识库 -->
+        <section class="mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold">奶爸知识库</h3>
+                <button class="text-primary text-sm">更多内容</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl overflow-hidden card-shadow hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/400/200?random=1" alt="爸爸带娃户外活动" class="w-full h-36 object-cover">
+                    <div class="p-4">
+                        <span class="text-xs bg-blue-50 text-primary px-2 py-1 rounded">运动游戏</span>
+                        <h4 class="font-bold mt-2">5个适合爸爸的户外亲子游戏</h4>
+                        <p class="text-sm text-gray-500 mt-1 line-clamp-2">简单有趣的户外活动，增强父子感情，同时锻炼宝宝的运动能力...</p>
+                        <div class="flex items-center mt-3 text-xs text-gray-400">
+                            <span><i class="fa fa-eye mr-1"></i> 2.3k</span>
+                            <span class="ml-3"><i class="fa fa-clock-o mr-1"></i> 3分钟</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl overflow-hidden card-shadow hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/400/200?random=2" alt="婴儿喂养技巧" class="w-full h-36 object-cover">
+                    <div class="p-4">
+                        <span class="text-xs bg-green-50 text-green-500 px-2 py-1 rounded">喂养指南</span>
+                        <h4 class="font-bold mt-2">新手爸爸必学的冲奶技巧</h4>
+                        <p class="text-sm text-gray-500 mt-1 line-clamp-2">掌握正确的水温、比例和摇匀方法，让宝宝喝得健康又安全...</p>
+                        <div class="flex items-center mt-3 text-xs text-gray-400">
+                            <span><i class="fa fa-eye mr-1"></i> 1.8k</span>
+                            <span class="ml-3"><i class="fa fa-clock-o mr-1"></i> 2分钟</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成长曲线 -->
+        <section class="mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold">成长曲线</h3>
+                <div class="flex space-x-2">
+                    <button class="text-xs bg-primary text-white px-2 py-1 rounded">身高</button>
+                    <button class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">体重</button>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 card-shadow">
+                <canvas id="growthChart" height="200"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 初始化成长曲线图表
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            const growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1岁', '1岁3月', '1岁6月', '1岁9月', '2岁', '2岁3月'],
+                    datasets: [{
+                        label: '宝宝身高 (cm)',
+                        data: [75, 78, 81, 84, 86, 88],
+                        borderColor: '#165DFF',
+                        backgroundColor: 'rgba(22, 93, 255, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }, {
+                        label: '同龄标准',
+                        data: [76, 79, 82, 85, 87, 89],
+                        borderColor: '#CCCCCC',
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 70
+                        }
+                    }
+                }
+            });
+
+            // 简单的交互效果 - 任务完成状态切换
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const taskText = this.nextElementSibling.querySelector('p:first-child');
+                    const statusBadge = this.parentElement.querySelector('span');
+                    
+                    if (this.checked) {
+                        taskText.classList.add('line-through', 'text-gray-400');
+                        statusBadge.textContent = '已完成';
+                        statusBadge.classList.remove('bg-blue-50', 'text-primary');
+                        statusBadge.classList.add('bg-green-50', 'text-green-500');
+                    } else {
+                        taskText.classList.remove('line-through', 'text-gray-400');
+                        statusBadge.textContent = '今天';
+                        statusBadge.classList.add('bg-blue-50', 'text-primary');
+                        statusBadge.classList.remove('bg-green-50', 'text-green-500');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
